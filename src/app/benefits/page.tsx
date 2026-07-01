@@ -1,0 +1,99 @@
+import Link from "next/link";
+import {
+  HiClock,
+  HiUserGroup,
+  HiLightBulb,
+  HiChip,
+  HiShieldCheck,
+  HiSparkles,
+} from "react-icons/hi";
+
+export default function page() {
+  return (
+    <section className="mx-auto mt-20 max-w-7xl px-6">
+      <div className="rounded-3xl bg-linear-to-b from-white/95 to-white/90 p-10 shadow-xl shadow-primary/5 backdrop-blur-sm border border-primary/10">
+        <div className="mb-10 flex items-center gap-3">
+          <div className="h-3 w-3 rounded-full bg-primary animate-pulse" />
+          <span className="text-sm font-medium uppercase tracking-[0.25em] text-primary">
+            مزایا
+          </span>
+        </div>
+        <div className="mb-12 text-center">
+          <h2 className="text-2xl lg:text-4xl font-black text-gray-900 sm:text-5xl">
+            با شرکت در این دوره{" "}
+            <span className="bg-linear-to-r from-primary to-violet-400 bg-clip-text text-transparent">
+              چیزایی که به دست میاری
+            </span>
+          </h2>
+          <p className="mt-4 text-lg text-gray-600">
+            یه سری مزیت‌های خوب که باعث می‌شه ارزشش رو داشته باشه
+          </p>
+        </div>
+        ّ{" "}
+        <div className="mb-12 rounded-2xl overflow-hidden border border-primary/20 shadow-xl shadow-primary/10 bg-black/5 aspect-video">
+          <iframe
+            src="https://www.aparat.com/video/video/embed/videohash/tjgy0td/vt/frame"
+            allowFullScreen
+            className="w-full h-full"
+            title="ویدیوی مقدمه دوره"
+          />
+        </div>
+        <div className="grid gap-6 md:grid-cols-2">
+          <BenefitCard
+            icon={HiLightBulb}
+            title="یادگیری اصولی"
+            description="از پایه و ریشه، همه چیز رو یاد می‌گیری. نه اینکه فقط حفظ کنی و بعد یادت بره."
+            color="from-yellow-500 to-orange-400"
+          />
+          <BenefitCard
+            icon={HiClock}
+            title="دسترسی مادام‌العمر"
+            description="یه بار ثبت‌نام کن و تا آخر عمر به همه محتواها دسترسی داشته باش."
+            color="from-blue-500 to-cyan-400"
+          />
+          <BenefitCard
+            icon={HiUserGroup}
+            title="پشتیبانی ۲۴/۷"
+            description="هر وقت سوالی داشتی، آماده ایم تا کمکت کنیم."
+            color="from-green-500 to-emerald-400"
+          />
+          <BenefitCard
+            icon={HiSparkles}
+            title="پروژه‌های واقعی"
+            description="چیزهایی که می‌سازی، مثل سکوی پرتاب برات عمل میکنن و نهایت آمادگی رو دارن برات."
+            color="from-indigo-500 to-purple-400"
+          />
+        </div>
+        <div className="mt-12 text-center">
+          <Link
+            href={"/contact-me"}
+            className="group relative overflow-hidden rounded-2xl bg-linear-to-r from-primary to-violet-500 px-8 py-4 text-lg font-bold text-white transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-primary/40"
+          >
+            <span className="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+            <span className="relative">همین حالا شروع کن 🚀</span>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BenefitCard({ icon: Icon, title, description, color }: any) {
+  return (
+    <div className="group rounded-2xl border border-primary/10 bg-white/80 p-7 transition-all duration-300 hover:border-primary/30 hover:bg-white hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1">
+      <div className="flex flex-col md:flex-row items-start gap-5">
+        <div
+          className={`rounded-2xl bg-linear-to-br ${color} p-3.5 text-white shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:rotate-3`}
+        >
+          <Icon className="h-7 w-7" />
+        </div>
+        <div>
+          <h3 className="text-lg md:text-xl font-bold text-gray-900">
+            {title}
+          </h3>
+          <p className="mt-2 text-gray-600 leading-relaxed">{description}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
