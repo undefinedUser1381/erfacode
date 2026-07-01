@@ -91,7 +91,7 @@ export default function Header() {
             سوالات متداول
           </MobileNavLink>
           <MobileNavLink href="/benefits" onClick={() => setIsMenuOpen(false)}>
-            دوره‌ها
+            مزایای دوره
           </MobileNavLink>
           <MobileNavLink href="/good-to-know" onClick={() => setIsMenuOpen(false)}>
             فلسفه دوره چیه 
